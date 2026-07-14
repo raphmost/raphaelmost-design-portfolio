@@ -1,0 +1,139 @@
+---
+import "../styles/global.css";
+import { designProjects } from "../data/designProjects.js";
+
+export async function getStaticPaths() {
+  return designProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{project.title} – Raphael Most</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="site-header">
+  <a class="site-logo" href="/">Raphael Most</a>
+  <p class="site-claim">Graphic & Photography Portfolio</p>
+</header>
+
+    <main>
+      <a class="back-link" href="/">← Zurück</a>
+
+      <h1 class="project-title">{project.title}</h1>
+      <p class="project-year">{project.year}</p>
+
+      <p class="project-description">{project.description}</p>
+
+      <div class="pill-group">
+        {project.skills.map((skill) => (
+          <span class="pill">{skill}</span>
+        ))}
+      </div>
+
+      <div class="pill-group pill-group-tools">
+        {project.tools.map((tool) => (
+          <span class="pill pill-tool">{tool}</span>
+        ))}
+      </div>
+
+      {project.assetGroups.map((group, groupIndex) => (
+      <div class="asset-section">
+        <h2 class="asset-group-title">{group.title}</h2>
+        {group.note && <p class="asset-group-note">{group.note}</p>}
+        <div class={`${group.layout === "stack" ? "asset-stack" : "asset-gallery"} ${group.assets.length <= 1 ? "single-asset" : ""}`}>
+          {group.assets.map((asset, assetIndex) => (
+            <img
+              src={asset.src}
+              alt={asset.alt}
+              class="lightbox-trigger"
+              data-group={groupIndex}
+              data-index={assetIndex}
+              loading="lazy"
+            />
+          ))}
+        </div>
+      </div>
+      ))}
+
+        <div class="lightbox" id="lightbox">
+            <button class="lightbox-close" id="lightbox-close">✕</button>
+            <button class="lightbox-prev" id="lightbox-prev">←</button>
+            <img class="lightbox-image" id="lightbox-image" src="" alt="" />
+            <button class="lightbox-next" id="lightbox-next">→</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <p>Graphic Designer<br />Based in Bavaria, Germany</p>
+        <a href="mailto:raphael.most@outlook.de">Contact</a>
+        <a href="/imprint">Imprint</a>
+      </div>
+      <p class="footer-name">Raphael Most</p>
+    </footer>
+  </body>
+
+  <script define:vars={{ assetGroups: project.assetGroups }}>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightbox-image');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+
+  let currentGroup = 0;
+  let currentIndex = 0;
+
+  function openLightbox(groupIndex, assetIndex) {
+    currentGroup = groupIndex;
+    currentIndex = assetIndex;
+    showImage();
+    lightbox.classList.add('open');
+  }
+
+  function showImage() {
+    const asset = assetGroups[currentGroup].assets[currentIndex];
+    lightboxImage.src = asset.src;
+    lightboxImage.alt = asset.alt;
+  }
+
+  function showNext() {
+    const groupAssets = assetGroups[currentGroup].assets;
+    currentIndex = (currentIndex + 1) % groupAssets.length;
+    showImage();
+  }
+
+  function showPrev() {
+    const groupAssets = assetGroups[currentGroup].assets;
+    currentIndex = (currentIndex - 1 + groupAssets.length) % groupAssets.length;
+    showImage();
+  }
+
+  document.querySelectorAll('.lightbox-trigger').forEach((img) => {
+    img.addEventListener('click', () => {
+      const groupIndex = parseInt(img.dataset.group);
+      const assetIndex = parseInt(img.dataset.index);
+      openLightbox(groupIndex, assetIndex);
+    });
+  });
+
+  closeBtn.addEventListener('click', () => lightbox.classList.remove('open'));
+  nextBtn.addEventListener('click', showNext);
+  prevBtn.addEventListener('click', showPrev);
+</script>
+</html>

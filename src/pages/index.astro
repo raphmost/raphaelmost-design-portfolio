@@ -1,17 +1,49 @@
 ---
-
+import "../styles/global.css";
+import { designProjects } from "../data/designProjects.js";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raphael Most – Design Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="site-header">
+  <a class="site-logo" href="/">Raphael Most</a>
+  <p class="site-claim">Graphic & Photography Portfolio</p>
+</header>
+
+    <main>
+      <div class="project-grid">
+   		{designProjects.map((project) => (
+     	 	<a class="project-tile" href={`/${project.slug}`}>
+        		<img src={project.cover} alt={project.title} />
+        		<div class="project-tile-overlay">
+          			<p class="project-tile-title">{project.title}</p>
+          			<p class="project-tile-year">{project.year}</p>
+        		</div>
+      		</a>
+    	))}
+  </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <p>Graphic Designer<br />Based in Bavaria, Germany</p>
+        <a href="mailto:raphael.most@outlook.de">Contact</a>
+        <a href="/imprint">Imprint</a>
+      </div>
+      <p class="footer-name">Raphael Most</p>
+    </footer>
+  </body>
 </html>
