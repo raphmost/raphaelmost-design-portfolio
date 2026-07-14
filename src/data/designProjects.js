@@ -5,8 +5,8 @@ export const designProjects = [
     title: "TRAILFORGE",
     year: "2026",
     cover: "/design/trailforge/trailforge-ad-2.png",
-    description: "Fiktives CI-Showcase für ein Trail- und Ultrarunning-Zubehör-Label. Claim: 'Gebaut für den langen Weg.' Von Farbpalette und Typografie über das Grid-System bis zu fertigen Social-Media-Ads – vollständiges Corporate-Identity-Handling über mehrere Medienformate hinweg.",
-    skills: ["Brand Identity", "Grid Systems", "Art Direction", "Ad Design", "Copywriting"],
+    description: "Fiktives CI-Showcase für ein Trail- und Ultrarunning-Zubehör-Label. Claim: 'Gebaut für den langen Weg.' Von Farbpalette und Typografie bis zu fertigen Social-Media-Ads.",
+    skills: ["Brand Identity", "Art Direction", "Ad Design", "Copywriting"],
     tools: ["Figma"],
     assetGroups: [
       {
@@ -148,7 +148,7 @@ assetGroups: [
   title: "Ehrenamt",
   year: "2026",
   cover: "/design/ehrenamt/fce-80jahre-story.jpg",
-  description: "Ehrenamtliche Gestaltungsarbeit für den FCVE und die Freiwillige Feuerwehr Eberspoint – Social-Media-Grafiken und Plakate für Veranstaltungen und Vereinsleben.",
+  description: "Ehrenamtliche Gestaltungsarbeit für den FC Eberspoint, FC Velden-Eberspoint und die Freiwillige Feuerwehr Eberspoint. Social-Media-Grafiken und Plakate für Veranstaltungen und Vereinsleben.",
   skills: ["Social Media Design", "Poster Design"],
   tools: ["Photoshop", "Illustrator", "Figma"],
   assetGroups: [
